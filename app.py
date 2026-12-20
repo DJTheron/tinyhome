@@ -36,12 +36,18 @@ def on_off(userinput: str):
         return True
     else:
         return False
-
+ 
 def homey_decision(user, devices):
-    device, score, onoff = best_device(user, devices), on_off(user)
+    """Pick the device + on/off state from the transcript and apply it.
+    `devices` is the {name: id} dict from get_room_devices. Returns True if a command was sent."""
+    if not user or not devices:
+        return False
+
+    device, score = best_device(user, list(devices))
     if score < 0.80:
-        return
-    
+        return False
+
+    return onoffcontrol(device, on_off(user), devices)
     
 # warm up whisper/ load the model for first run!
 
@@ -70,7 +76,7 @@ def get_room_devices(zoneid, bearer):
             
 
 def onoffcontrol(devicetocontrol, statetoset, deviceslist):
-    device_id = deviceslist[devicetocontrol]
+    device_id = deviceslist.get(devicetocontrol)
     
     if not device_id:
         return False
@@ -135,7 +141,7 @@ def main():
             
             print(user)
             
-            onoffcontrol(best_device(user, devices)[0], on_off(user), list(devices))
+            homey_decision(user, devices)
             
             
 
