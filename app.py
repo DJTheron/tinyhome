@@ -38,8 +38,6 @@ def on_off(userinput: str):
         return False
  
 def homey_decision(user, devices):
-    """Pick the device + on/off state from the transcript and apply it.
-    `devices` is the {name: id} dict from get_room_devices. Returns True if a command was sent."""
     if not user or not devices:
         return False
 
