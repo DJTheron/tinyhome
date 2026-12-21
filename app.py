@@ -54,10 +54,6 @@ def homey_decision(user, devices):
     detects when voice stops and then stops recording so program can process stt
     - webrtcvad
     - Silero VAD
- 2. Optimised whisper runtime - done
-    - whisper.cpp
-    - faster-whisper (i chose this one for better performance and simplicity and runs best on nvidia gpu which i have): https://pypi.org/project/faster-whisper/
- 3. Using LFM2.5 router model - done
 """
 
 # Homey Stuff
