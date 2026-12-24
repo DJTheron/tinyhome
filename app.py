@@ -20,6 +20,8 @@ def warmup():
     startprompt = "warmup"
     data = routingmodel.route(startprompt, startuproutes, tokenizer=tokenizer)
     top = max(data, key=lambda x: x["score"])
+    
+    model.transcribe(np.zeros(16000, dtype=np.float32))
 
 warmup()
 
