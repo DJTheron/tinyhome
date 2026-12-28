@@ -124,7 +124,7 @@ def show_times():
 def main():
     warmup()
     devices = get_room_devices(ZONE_ID)
-    print("Ready!")
+    print("[ Ready ] Models loaded and room devices initialsed")
 
     # Main loop
     while True:
@@ -137,7 +137,7 @@ def main():
         times["Wakeword"] = time.perf_counter() - start
 
         if prediction[WAKEWORD_KEY] < 0.5: #type: ignore
-            continue
+            continue # continues onto the code underneath 
 
         print("Wakeword detected!")
         openwakemodel.reset() # so it doesnt trigger twice
@@ -150,14 +150,14 @@ def main():
         user = transcribe(command_audio)
         times["Transcription"] = time.perf_counter() - start
 
-        print(f"User said: {user}")
+        print(f"[User said: {user}")
 
         try:
             if not homey_decision(user, devices):
-                print("Didn't understand that")
+                print("[ Error ] I didn't understand that")
                 
         except Exception as e:
-            print(f"An error occured: {e}")
+            print(f"[ Error ] An error occured: {e}")
 
         show_times()
 
