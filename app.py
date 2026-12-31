@@ -18,6 +18,7 @@ load_dotenv()
  2. Cheaper on/off:
     Use If/else. Fallback to model
  3. Play a sound on wake (maybe)
+ 4. Homey Light moods
 """
 
 # dictionary of all the times
@@ -31,8 +32,8 @@ mic_stream = pyaudio.PyAudio().open(format=pyaudio.paInt16, channels=1, rate=RAT
 # Somewhere here maybe the audio stream from esp will go
 
 # OpenWakeWord Stuff
-MODEL_PATH = "Hey_Potato_20260228_130124.onnx" # will be swapped for the custom trained "Hey Tiny" wakeword
-WAKEWORD_KEY = "Hey_Potato_20260228_130124"
+MODEL_PATH = "hey_tiny.onnx" # will be swapped for the custom trained "Hey Tiny" wakeword
+WAKEWORD_KEY = MODEL_PATH.removesuffix(".onnx")
 
 openwakemodel = Model(inference_framework='onnx', wakeword_models=[MODEL_PATH]) # not sure which device it will run on?? probably CPU
 
